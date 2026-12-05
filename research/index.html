@@ -36,6 +36,10 @@ document.addEventListener('click',function(e){
   --body:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme:dark;
 }
+:root[data-theme="light"]{
+  --bg:#ffffff; --panel:#f4fbf6; --panel2:#e9f6ee; --line:#cfe6d8; --text:#0b100d; --muted:#4e6358;
+  --gold:#0a9d48; --orange:#d92d43; --green:#0a9d48; --red:#d92d43; --on-gold:#ffffff; color-scheme:light;
+}
 *,*::before,*::after{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; }
 body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--body); font-size:15px; line-height:1.6; }
@@ -138,7 +142,6 @@ footer{ border-top:1px solid var(--line); padding-top:16px; display:grid; gap:8p
 @media (max-width:1380px){ .top-r .by{ display:none; } }
 @media (max-width:1060px){ .nav{ order:3; flex-basis:100%; margin:0 -6px; flex-wrap:wrap; overflow:visible; } .nav a{ padding:6px 10px; font-size:13px; } .nav a.nav-login{ margin-left:0; } .top-r .by{ display:none; } }
 /* ---- end header ---- */
-#themeBtn{ display:none !important; }
 </style>
 </head>
 <body>

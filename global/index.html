@@ -49,6 +49,10 @@ document.addEventListener('click',function(e){
   --body:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme:dark;
 }
+:root[data-theme="light"]{
+  --bg:#ffffff; --panel:#f4fbf6; --panel2:#e9f6ee; --line:#cfe6d8; --text:#0b100d; --muted:#4e6358;
+  --gold:#0a9d48; --orange:#d92d43; --green:#0a9d48; --red:#d92d43; --on-gold:#ffffff; color-scheme:light;
+}
 *,*::before,*::after{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; scroll-padding-top:120px; }
 body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--body); font-size:15px; line-height:1.6; }
@@ -170,7 +174,6 @@ footer{ border-top:1px solid var(--line); padding-top:16px; display:grid; gap:8p
 .soc svg{ width:17px; height:17px; flex:none; }
 .soc:hover{ border-color:var(--gold); }
 .soc-yt svg{ color:#ff3b30; } .soc-ig svg{ color:#e1306c; } .soc-fb svg{ color:#1877f2; } .soc-tg svg{ color:#2aabee; }
-#themeBtn{ display:none !important; }
 </style>
 </head>
 <body>

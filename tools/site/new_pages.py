@@ -11,6 +11,10 @@ BASE_CSS = '''
   --body:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme:dark;
 }
+:root[data-theme="light"]{
+  --bg:#ffffff; --panel:#f4fbf6; --panel2:#e9f6ee; --line:#cfe6d8; --text:#0b100d; --muted:#4e6358;
+  --gold:#0a9d48; --orange:#d92d43; --green:#0a9d48; --red:#d92d43; --on-gold:#ffffff; color-scheme:light;
+}
 *,*::before,*::after{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; scroll-padding-top:120px; }
 body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--body); font-size:15px; line-height:1.6; }
@@ -112,8 +116,7 @@ def page(path, title, desc, active, extra_css, body, bar='', og_image='', og_tit
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{BASE_CSS}{NAV_CSS}{extra_css}#themeBtn{{ display:none !important; }}
-</style>
+<style>{BASE_CSS}{NAV_CSS}{extra_css}</style>
 </head>
 <body{' class="has-sticky"' if bar else ''}>
 {header("../", active, '<span class="by">Prepared by Kavi Sharma</span>\n      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme badlein">Light</button>')}
