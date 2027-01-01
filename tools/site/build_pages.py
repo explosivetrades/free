@@ -3,7 +3,7 @@ import re, html, os
 ROOT = '/home/claude/kav'
 UTM = '?utm_source=other&amp;utm_medium=tutor-course-referral&amp;utm_campaign=course-overview-webapp'
 
-NAV = [('', 'Free Tools', 'tools'), ('zone-ai/', 'Zone AI Tool', 'zone'), ('courses/', 'Learning Programs', 'courses'), ('prop-firms/', 'Best Prop Firm', 'prop'),
+NAV = [('', 'Free Tools', 'tools'), ('zone-ai/', 'Zone AI Tool', 'zone'), ('courses/', 'Learning Programs', 'courses'), ('prop-firms/', 'Best Prop Firm', 'prop'), ('power-of-influencer/', 'Power of Influencer', 'power'),
        ('global/', 'Global Channel', 'global')]
 
 NAV_CSS = '''
