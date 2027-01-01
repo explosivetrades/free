@@ -5,9 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import model_pages as M
 from influencer import page, ROOT, WA, e
 GF = 'https://docs.google.com/forms/d/e/1FAIpQLSc13Ilw8owjDiHXm0TlGrKLbTGgufvtOWbJ50wxB4FcRc1EcA'
-WANT = ['Personal support chahiye', 'Market ke baare mein trading guidance', 'Payout atka hai, help chahiye', 'Prop firm select karne mein help', 'Course ki jaankari chahiye', 'Free indicator / tool chahiye']
+WANT = ['Personal support chahiye', 'Market ke baare mein trading guidance', 'Payout atka hai, help chahiye', 'Prop firm select karne mein help', 'Course ki jaankari chahiye']
 COURSES = ['Indian Gold (MCX)', 'Forex / International Gold (XAUUSD)', 'Funded Account / Prop Firm', 'Crypto (PAXG)', 'Swing Trading Mastery']
-TOOLS = ['Swing trader calculator', 'Gold Zone Indicator', 'Prop Firm Calculator', 'Pivot Zone Calculator']
 START = ['Turant (is hafte)', 'Is mahine', '1 se 3 mahine mein', 'Abhi sirf jaankari le raha hoon']
 CAP = ['₹10,000 se kam', '₹10,000 se ₹50,000', '₹50,000 se ₹2 lakh', '₹2 lakh se zyada', 'Abhi decide nahi kiya']
 RES = ['Abhi shuru nahi kiya', 'Loss mein hoon', 'Breakeven (na profit na loss)', 'Thoda profit, consistency nahi', 'Consistent profit']
@@ -42,7 +41,6 @@ main = f'''
       <div class="f full" data-f="email" data-req="Kripya sahi email likhein."><label for="cE">Gmail / Email <small>(zaroori nahi)</small></label><input id="cE" name="email" type="email" autocomplete="email" maxlength="80" placeholder="aapkanaam@gmail.com"></div>
       <fieldset class="f full" data-f="want" data-req="Kripya ek option chunein."><legend>Aap kya chahte hain? <small>(ek se zyada chun sakte hain)</small></legend>{chips('want', same(WANT))}</fieldset>
       <fieldset class="f full" id="fC" hidden><legend>Kaunsa course seekhna hai? <small>(ek se zyada chun sakte hain)</small></legend>{chips('course', same(COURSES))}</fieldset>
-      <fieldset class="f full" id="fT" hidden><legend>Kaunsa indicator ya tool chahiye?</legend>{chips('tool', same(TOOLS))}</fieldset>
       <p class="note full" id="fP" style="margin:0" hidden>Payout atka hai to sawaal mein firm ka naam, amount aur firm ne kya reason diya, ye zaroor likhein. Poora case bhejna ho to <a href="../power-of-influencer/#report">payout issue form</a> bhi bhar sakte hain.</p>
       <div class="f full" data-f="q" data-req="Kripya apna sawaal likhein."><label for="cQ">Aapka sawaal</label><textarea id="cQ" name="q" maxlength="1500" placeholder="Jaise: Main 1 saal se gold trade kar raha hoon aur loss mein hoon. Prop firm account lena chahta hoon, kahan se shuru karoon?"></textarea></div>
       {sel('cS', 'start', 'Kab se seekhna shuru karna hai?', START, 'Kripya ek option chunein.')}
@@ -56,7 +54,7 @@ main = f'''
     <div class="thanks" id="cD" hidden tabindex="-1"><h2>Dhanyavaad, <span id="cDn"></span></h2><p>Aapki details bhej di gayi hain. Aapke WhatsApp number par sampark kiya jayega.</p><a class="btn wa" id="cDw" href="#" target="_blank" rel="noopener">Jaldi hai? WhatsApp par bhi likhein</a></div>
   </section>
 
-  <section aria-label="Payout issue"><p class="note">Payout reject hua hai? <a href="../power-of-influencer/#report">Uske liye alag form hai, yahan bharein</a>.</p></section>
+  <section aria-label="Aur links"><p class="note">Free tools chahiye? <a href="../">Yahan se khud download karein</a>.<br>Payout reject hua hai? <a href="../power-of-influencer/#report">Uske liye alag form hai, yahan bharein</a>.</p></section>
   <script>
   (function(){{
     var f = document.getElementById('cf'), X = document.getElementById('cX'), busy = false;
@@ -64,7 +62,6 @@ main = f'''
     f.addEventListener('change', function(){{
       var w = vals('want');
       document.getElementById('fC').hidden = w.indexOf('Course ki jaankari chahiye') < 0;
-      document.getElementById('fT').hidden = w.indexOf('Free indicator / tool chahiye') < 0;
       document.getElementById('fP').hidden = w.indexOf('Payout atka hai, help chahiye') < 0;
     }});
     function mark(k, bad){{
@@ -76,14 +73,14 @@ main = f'''
     f.addEventListener('input', function(ev){{ var b = ev.target.closest('[data-f]'); if (b && b.classList.contains('bad')){{ b.classList.remove('bad'); var p = b.querySelector('.err'); if (p) p.textContent = ''; }} }});
     f.addEventListener('submit', function(ev){{
       ev.preventDefault(); if (busy || f.elements.web.value) return; X.textContent = '';
-      var v = function(n){{ return f.elements[n].value.trim(); }}, d = v('phone').replace(/\\D/g, ''), w = vals('want'), ask = w.some(function(x){{ return x !== 'Course ki jaankari chahiye' && x !== 'Free indicator / tool chahiye'; }}), intl = /^([+]|00)/.test(v('phone'));
+      var v = function(n){{ return f.elements[n].value.trim(); }}, d = v('phone').replace(/\\D/g, ''), w = vals('want'), ask = w.some(function(x){{ return x !== 'Course ki jaankari chahiye'; }}), intl = /^([+]|00)/.test(v('phone'));
       if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); if (v('phone').indexOf('00') === 0) d = d.replace(/^00/, '');
       var bad = {{ name: v('name').length < 2, phone: !(d.length === 10 || (intl && d.length >= 8 && d.length <= 15)), email: !!v('email') && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v('email')), want: !w.length, q: ask && v('q').length < 5, start: !v('start'), cap: !v('cap'), res: !v('res'), ok: !f.elements.ok.checked }}, first = null;
       Object.keys(bad).forEach(function(k){{ var b = mark(k, bad[k]); if (bad[k] && !first) first = b; }});
       if (first){{ var i = first.querySelector('input,select,textarea'); i.focus({{ preventScroll: true }}); first.scrollIntoView({{ block: 'center', behavior: 'smooth' }}); return; }}
       var b = new URLSearchParams(), add = function(id, x){{ if (x) b.append('entry.' + id, x); }};
-      var course = w.indexOf('Course ki jaankari chahiye') >= 0 ? vals('course') : [], tool = w.indexOf('Free indicator / tool chahiye') >= 0 ? vals('tool') : [];
-      add(2034555207, v('name')); add(742470725, d); add(1232314722, v('email')); add(1087910093, w.join(' | ')); add(635434440, course.join(' | ')); add(2019602558, tool.join(' | '));
+      var course = w.indexOf('Course ki jaankari chahiye') >= 0 ? vals('course') : [];
+      add(2034555207, v('name')); add(742470725, d); add(1232314722, v('email')); add(1087910093, w.join(' | ')); add(635434440, course.join(' | '));
       add(255954788, v('q')); add(1515721320, v('start')); add(1962622153, v('cap')); add(693223778, v('res')); add(555598118, 'Haan');
       b.append('fvv', '1'); b.append('pageHistory', '0');
       var s = f.querySelector('.send'); busy = true; s.disabled = true; s.textContent = 'Bhej rahe hain...';
