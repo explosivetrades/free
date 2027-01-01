@@ -22,9 +22,9 @@ document.addEventListener('click',function(e){
 <!-- ga:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact Us · Explosive Trades</title>
-<meta name="description" content="Apna sawaal seedha Kavi Sharma se poochhein. Form mein details bharein, WhatsApp par sampark hoga.">
+<meta name="description" content="Apna sawaal seedha Kavi Sharma se poochhein. Form bharein, WhatsApp par sampark hoga.">
 <meta property="og:title" content="Contact Us · Explosive Trades">
-<meta property="og:description" content="Apna sawaal seedha Kavi Sharma se poochhein. Form mein details bharein, WhatsApp par sampark hoga.">
+<meta property="og:description" content="Apna sawaal seedha Kavi Sharma se poochhein. Form bharein, WhatsApp par sampark hoga.">
 <meta name="theme-color" content="#050806">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,9 +239,17 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
 .ck label{ display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:13px 15px; font-size:15px; cursor:pointer; } .ck input{ width:20px; height:20px; flex:none; accent-color:var(--gold); margin-top:2px; }
 .final{ text-align:center; padding:30px 22px; } .final .cta-row{ justify-content:center; } .final p{ margin:0 auto 4px; max-width:60ch; color:var(--muted); }
 
-.btn.big{ font-size:18px; padding:16px 30px; }
-.asks{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .asks div{ border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:14px 16px; } .asks b{ display:block; } .asks span{ color:var(--muted); font-size:14px; }
-@media (max-width:680px){ .asks{ grid-template-columns:1fr; } .btn.big{ width:100%; } }
+.ct{ padding:26px; border:1.5px solid var(--gold); } .ct form{ display:grid; grid-template-columns:1fr 1fr; gap:16px; } .ct .full{ grid-column:1/-1; }
+.ct .f > label,.ct legend{ display:block; font-size:15px; font-weight:600; margin-bottom:6px; padding:0; } .ct small{ color:var(--muted); font-weight:400; }
+.ct input[type=text],.ct input[type=tel],.ct input[type=email],.ct select,.ct textarea{ width:100%; padding:13px 14px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:10px; font:16px var(--body); }
+.ct textarea{ min-height:120px; resize:vertical; } .ct input:focus,.ct select:focus,.ct textarea:focus{ outline:none; border-color:var(--gold); }
+.ct fieldset{ border:0; margin:0; padding:0; min-width:0; } .ct [hidden]{ display:none; }
+.chips{ display:flex; flex-wrap:wrap; gap:9px; } .chips label{ display:flex; align-items:center; gap:9px; border:1px solid var(--line); border-radius:10px; padding:11px 14px; font-size:15px; cursor:pointer; background:var(--bg); }
+.chips label:has(input:checked){ border-color:var(--gold); } .chips input,.ct .ok input{ width:18px; height:18px; flex:none; accent-color:var(--gold); margin:0; }
+.ct .f > label.ok{ display:flex; gap:11px; align-items:flex-start; font-size:14px; font-weight:400; margin:0; color:var(--muted); cursor:pointer; } .ct .err{ color:var(--orange); font-size:14px; margin:6px 0 0; }
+.ct .bad input[type=text],.ct .bad input[type=tel],.ct .bad input[type=email],.ct .bad select,.ct .bad textarea{ border-color:var(--orange); }
+.ct .send{ width:100%; font-size:18px; padding:16px; } .ct .hp{ position:absolute; left:-9999px; } .ct .thanks{ text-align:center; padding:20px 0; } .ct .thanks p{ color:var(--muted); max-width:52ch; margin:0 auto 16px; }
+@media (max-width:680px){ .ct{ padding:18px; } .ct form{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body class="has-sticky">
@@ -259,36 +267,75 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
   <section aria-label="Intro">
     <p class="kicker">Contact Us</p>
     <h1>Apna sawaal seedha <span>Kavi Sharma se poochhein</span></h1>
-    <p class="lead">Neeche diye form mein apni details bharein. Aapka message seedha Kavi Sharma ke paas jayega, isliye apne saare sawaal isi form mein likh dein.</p>
-    <div class="cta-row"><a class="btn gold big" href="https://forms.gle/jXwcKG4SXFy9cVoS6" target="_blank" rel="noopener">Form bharein</a></div>
-    <p class="note">Form Google Forms par khulega. Bharne mein lagbhag 2 minute lagte hain.</p>
+    <p class="lead">Neeche apni details bharein. Aapka message seedha Kavi Sharma ke paas jayega, isliye apne saare sawaal isi mein likh dein.</p>
   </section>
 
-  <section aria-label="Form mein kya bharna hai">
-    <h2>Form mein ye details bharein</h2>
-    <div class="asks"><div><b>Aapka naam aur WhatsApp number</b><span>Jis number par WhatsApp chalta ho, 10 digit mein</span></div><div><b>Aap kya chahte hain</b><span>Course ki jaankari ya free indicator / tool</span></div><div><b>Kaunsa course seekhna hai</b><span>Indian Gold, Forex, Prop Firm, Crypto ya Swing Trading</span></div><div><b>Aapka sawaal</b><span>Jo bhi poochhna ho, yahan khulkar likhein</span></div><div><b>Kab shuru karna hai</b><span>Is hafte, is mahine ya baad mein</span></div><div><b>Capital aur ab tak ka result</b><span>Isse Kavi Sir aapko sahi raasta bata payenge</span></div></div>
+  <section class="card ct" id="next" aria-label="Contact form">
+    <form id="cf" novalidate>
+      <div class="f" data-f="name" data-req="Kripya apna naam likhein."><label for="cN">Aapka naam</label><input id="cN" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Jaise: Rahul Verma"></div>
+      <div class="f" data-f="phone" data-req="Kripya 10 digit ka WhatsApp number likhein."><label for="cP">WhatsApp number</label><input id="cP" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98765 43210"></div>
+      <div class="f full" data-f="email" data-req="Kripya sahi email likhein."><label for="cE">Gmail / Email <small>(zaroori nahi)</small></label><input id="cE" name="email" type="email" autocomplete="email" maxlength="80" placeholder="aapkanaam@gmail.com"></div>
+      <fieldset class="f full" data-f="want" data-req="Kripya ek option chunein."><legend>Aap kya chahte hain?</legend><div class="chips"><label><input type="checkbox" name="want" value="Course ki jaankari chahiye"><span>Course ki jaankari</span></label><label><input type="checkbox" name="want" value="Free indicator / tool chahiye"><span>Free indicator / tool</span></label><label><input type="checkbox" name="want" value="sawaal"><span>Mera ek sawaal hai</span></label></div></fieldset>
+      <fieldset class="f full" id="fC" hidden><legend>Kaunsa course seekhna hai? <small>(ek se zyada chun sakte hain)</small></legend><div class="chips"><label><input type="checkbox" name="course" value="Indian Gold (MCX)"><span>Indian Gold (MCX)</span></label><label><input type="checkbox" name="course" value="Forex / International Gold (XAUUSD)"><span>Forex / International Gold (XAUUSD)</span></label><label><input type="checkbox" name="course" value="Funded Account / Prop Firm"><span>Funded Account / Prop Firm</span></label><label><input type="checkbox" name="course" value="Crypto (PAXG)"><span>Crypto (PAXG)</span></label><label><input type="checkbox" name="course" value="Swing Trading Mastery"><span>Swing Trading Mastery</span></label></div></fieldset>
+      <fieldset class="f full" id="fT" hidden><legend>Kaunsa indicator ya tool chahiye?</legend><div class="chips"><label><input type="checkbox" name="tool" value="Swing trader calculator"><span>Swing trader calculator</span></label><label><input type="checkbox" name="tool" value="Gold Zone Indicator"><span>Gold Zone Indicator</span></label><label><input type="checkbox" name="tool" value="Prop Firm Calculator"><span>Prop Firm Calculator</span></label><label><input type="checkbox" name="tool" value="Pivot Zone Calculator"><span>Pivot Zone Calculator</span></label></div></fieldset>
+      <div class="f full" data-f="q" data-req="Kripya apna sawaal likhein."><label for="cQ">Aapka sawaal</label><textarea id="cQ" name="q" maxlength="1500" placeholder="Jaise: Main 1 saal se gold trade kar raha hoon aur loss mein hoon. Prop firm account lena chahta hoon, kahan se shuru karoon?"></textarea></div>
+      <div class="f" data-f="start" data-req="Kripya ek option chunein."><label for="cS">Kab se seekhna shuru karna hai?</label><select id="cS" name="start"><option value="">Chunein</option><option>Turant (is hafte)</option><option>Is mahine</option><option>1–3 mahine me</option><option>Abhi sirf jaankari le raha hoon</option></select></div>
+      <div class="f" data-f="cap" data-req="Kripya ek option chunein."><label for="cC">Trading ke liye kitna capital hai?</label><select id="cC" name="cap"><option value="">Chunein</option><option>₹10,000 se kam</option><option>₹10,000 – ₹50,000</option><option>₹50,000 – ₹2 lakh</option><option>₹2 lakh se zyada</option><option>Abhi decide nahi kiya</option></select></div>
+      <div class="full"><div class="f" data-f="res" data-req="Kripya ek option chunein."><label for="cR">Ab tak trading mein result kaisa raha?</label><select id="cR" name="res"><option value="">Chunein</option><option>Abhi shuru nahi kiya</option><option>Loss me hoon</option><option>Breakeven (na profit na loss)</option><option>Thoda profit, consistency nahi</option><option>Consistent profit</option></select></div></div>
+      <div class="hp" aria-hidden="true"><label for="cW">Website</label><input id="cW" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="f full" data-f="ok" data-req="Aage badhne ke liye ispar tick karein."><label class="ok"><input type="checkbox" name="ok"><span>Main Explosive Trades se WhatsApp par sampark ke liye sahmat hoon</span></label></div>
+      <div class="full"><button class="btn gold send" type="submit">Kavi Sharma ko bhejein</button><p class="err" id="cX" role="alert"></p></div>
+      <p class="note full" style="margin:0">Password, OTP ya bank details kabhi na likhein. Hum ye kabhi nahi maangte.</p>
+    </form>
+    <div class="thanks" id="cD" hidden tabindex="-1"><h2>Dhanyavaad, <span id="cDn"></span></h2><p>Aapki details bhej di gayi hain. Aapke WhatsApp number par sampark kiya jayega.</p><a class="btn wa" id="cDw" href="#" target="_blank" rel="noopener">Jaldi hai? WhatsApp par bhi likhein</a></div>
   </section>
 
-  <section aria-label="Sawaal kaise likhein">
-    <h2>Sawaal aise likhein</h2>
-    <p class="sec-lead">Poori baat likhenge to jawab bhi poora milega.</p>
-    <div class="two">
-      <div class="card warn"><h3>Adhura sawaal</h3><p>"Sir trading seekhni hai"</p></div>
-      <div class="card learn" style="display:block"><h3>Poora sawaal</h3><p>"Main 1 saal se gold trade kar raha hoon aur loss mein hoon. Prop firm account lena chahta hoon, mujhe kahan se shuru karna chahiye?"</p></div>
-    </div>
-    <p class="note">Password, OTP ya bank details form mein kabhi na likhein. Hum ye kabhi nahi maangte.</p>
-  </section>
-
-  <section aria-label="Form ke baad kya hoga">
-    <h2>Form bharne ke baad</h2>
-    <ol class="flow"><li>Aapka form Kavi Sharma ke paas pahunchta hai</li><li>Aapke jawab dekhe jaate hain</li><li>Aapke WhatsApp number par sampark hota hai</li></ol>
-  </section>
-
-  <section class="card pledge final" id="next" aria-label="Form bharein">
-    <h2>Taiyar hain?</h2><p>Apni details aur saare sawaal ek hi baar mein bhej dein.</p>
-    <div class="cta-row"><a class="btn gold big" href="https://forms.gle/jXwcKG4SXFy9cVoS6" target="_blank" rel="noopener">Form bharein</a></div>
-    <p style="margin-top:14px;font-size:14px">Payout reject hua hai? <a href="../power-of-influencer/#report">Payout issue form alag hai, yahan bharein</a>.</p>
-  </section>
+  <section aria-label="Payout issue"><p class="note">Payout reject hua hai? <a href="../power-of-influencer/#report">Uske liye alag form hai, yahan bharein</a>.</p></section>
+  <script>
+  (function(){
+    var f = document.getElementById('cf'), X = document.getElementById('cX'), busy = false;
+    var vals = function(n){ return [].filter.call(f.querySelectorAll('input[name=' + n + ']'), function(i){ return i.checked; }).map(function(i){ return i.value; }); };
+    f.addEventListener('change', function(){
+      var w = vals('want');
+      document.getElementById('fC').hidden = w.indexOf('Course ki jaankari chahiye') < 0;
+      document.getElementById('fT').hidden = w.indexOf('Free indicator / tool chahiye') < 0;
+    });
+    function mark(k, bad){
+      var b = f.querySelector('[data-f=' + k + ']'), p = b.querySelector('.err'); b.classList.toggle('bad', bad);
+      if (bad && !p){ p = document.createElement('p'); p.className = 'err'; b.appendChild(p); }
+      if (p) p.textContent = bad ? b.getAttribute('data-req') : '';
+      return b;
+    }
+    f.addEventListener('input', function(ev){ var b = ev.target.closest('[data-f]'); if (b && b.classList.contains('bad')){ b.classList.remove('bad'); var p = b.querySelector('.err'); if (p) p.textContent = ''; } });
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault(); if (busy || f.elements.web.value) return; X.textContent = '';
+      var v = function(n){ return f.elements[n].value.trim(); }, d = v('phone').replace(/\D/g, ''), w = vals('want'), ask = w.indexOf('sawaal') >= 0;
+      if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1);
+      var bad = { name: v('name').length < 2, phone: d.length !== 10, email: !!v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), want: !w.length, q: ask && v('q').length < 5, start: !v('start'), cap: !v('cap'), res: !v('res'), ok: !f.elements.ok.checked }, first = null;
+      Object.keys(bad).forEach(function(k){ var b = mark(k, bad[k]); if (bad[k] && !first) first = b; });
+      if (first){ var i = first.querySelector('input,select,textarea'); i.focus({ preventScroll: true }); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      var b = new URLSearchParams(), add = function(id, x){ if (x) b.append('entry.' + id, x); };
+      add(338193136, v('name')); add(82542552, d); add(1917578161, v('email'));
+      var real = w.filter(function(x){ return x !== 'sawaal'; });
+      // Google Form mein "sirf sawaal" ka option nahi hai, isliye wo sawaal ke aage likha jaata hai
+      (real.length ? real : ['Course ki jaankari chahiye']).forEach(function(x){ add(1410965946, x); });
+      if (w.indexOf('Course ki jaankari chahiye') >= 0) vals('course').forEach(function(x){ add(1244407975, x); });
+      if (w.indexOf('Free indicator / tool chahiye') >= 0) vals('tool').forEach(function(x){ add(1257767938, x); });
+      add(376182460, (ask && !real.length ? '[Sirf sawaal] ' : '') + v('q')); add(1552880251, v('start')); add(1281302336, v('cap')); add(1643742647, v('res')); add(966617609, 'Main Explosive Trades se WhatsApp par sampark ke liye sahmat hoon');
+      b.append('fvv', '1'); b.append('pageHistory', '0');
+      var s = f.querySelector('.send'); busy = true; s.disabled = true; s.textContent = 'Bhej rahe hain...';
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSdNbJxhAFZVem3EvkEMG1rUoAqCHmpca5oIOfDVZKxihHDe_A/formResponse', { method: 'POST', mode: 'no-cors', body: b }).then(function(){
+        if (window.gtag) gtag('event', 'generate_lead', { interest: 'Contact form' });
+        document.getElementById('cDn').textContent = v('name').split(' ')[0];
+        document.getElementById('cDw').href = 'https://wa.me/917817940814?text=' + encodeURIComponent('Namaste Kavi Sir, main ' + v('name') + '. Maine website par contact form bhara hai.' + (v('q') ? '\nMera sawaal: ' + v('q') : ''));
+        f.hidden = true; var D = document.getElementById('cD'); D.hidden = false; D.focus({ preventScroll: true }); D.scrollIntoView({ block: 'center' });
+      }).catch(function(){
+        busy = false; s.disabled = false; s.textContent = 'Kavi Sharma ko bhejein';
+        X.innerHTML = 'Internet ki wajah se form nahi gaya. Dobara dabaiye, ya <a href="https://forms.gle/jXwcKG4SXFy9cVoS6" target="_blank" rel="noopener">yahan bharein</a>.';
+      });
+    });
+  })();
+  </script>
 
   <script>
   (function(){
@@ -336,7 +383,7 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
   </footer>
 </main>
 <div class="sticky" role="region" aria-label="Quick contact">
-  <a class="s-q" href="https://forms.gle/jXwcKG4SXFy9cVoS6" target="_blank" rel="noopener">Form bharein</a>
+  <a class="s-q" href="#next">Form bharein</a>
   <a class="s-wa" href="https://wa.me/917817940814?text=Namaste%20Kavi%20Sir%2C%20mujhe%20aapse%20ek%20sawaal%20poochhna%20hai." target="_blank" rel="noopener">💬 Ask now on WhatsApp</a>
 </div>
 <script>
