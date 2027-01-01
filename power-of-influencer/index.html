@@ -9,7 +9,7 @@ document.addEventListener('click',function(e){
   var a=e.target&&e.target.closest?e.target.closest('a'):null; if(!a||!a.href) return;
   var h=a.href, u=h.split('?')[0], t=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80), ev=null;
   if(/wa\.me|whatsapp\.com/i.test(h)) ev='whatsapp_click';
-  else if(/fundingpips|fundedelite|the5ers/i.test(h)) ev='prop_firm_click';
+  else if(/fundingpips|fundedelite|the5ers|tradeify|e8markets/i.test(h)) ev='prop_firm_click';
   else if(/explosivetrades\.com|clplily\.page\.link/i.test(h)) ev='program_click';
   else if(/youtube\.com|youtu\.be/i.test(h)) ev='youtube_click';
   else if(/t\.me\//i.test(h)) ev='telegram_click';
@@ -199,6 +199,14 @@ footer{ border-top:1px solid var(--line); padding-top:16px; display:grid; gap:8p
 @media (max-width:680px){ .learn{ grid-template-columns:1fr; } .learn .btn{ justify-self:start; } }
 .ticks.no{ color:var(--muted); font-size:14px; margin-top:8px; }
 .ticks.no li::before{ left:5px; top:9px; width:6px; height:6px; border:0; border-radius:50%; background:var(--orange); transform:none; }
+.grp{ font:400 26px/1.1 var(--display); letter-spacing:.03em; color:var(--gold); margin:32px 0 6px; }
+.grp.bad{ color:var(--orange); }
+.cats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.cats a{ display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; min-height:210px; }
+.cats a:hover,.cats a:focus-visible{ border-color:var(--gold); }
+.cats h3{ font:400 40px/1 var(--display); letter-spacing:.03em; color:var(--gold); margin:0; }
+.cats p{ margin:0; } .cats .btn{ margin-top:auto; align-self:flex-start; }
+@media (max-width:760px){ .cats{ grid-template-columns:1fr; } .cats a{ min-height:0; } .cats .btn{ margin-top:8px; } }
 tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
 .ids{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 @media (max-width:620px){ .ids{ grid-template-columns:1fr; } }
@@ -233,7 +241,7 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
     <p class="kicker">Power of Influencer</p>
     <h1>Payout reject hone par <span>ab chup nahi rahenge</span></h1>
     <p class="lead">Aapne rules follow kiye, to payout aapka haq hai. Galat tareeke se payout reject hua, to us case ko proof ke saath sabke saamne laayenge.</p>
-    <div class="cta-row"><a class="btn gold" href="#firms">Top prop firms dekhein</a><a class="btn line" href="#report">Payout issue batayein</a></div>
+    <div class="cta-row"><a class="btn gold" href="#firms">Top prop firms dekhein</a></div>
   </section>
 
   <section class="card pledge" aria-label="Kavi ka vaada">
@@ -245,7 +253,7 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
     <h2>Influencer ki power kaise kaam karegi</h2>
     <p class="sec-lead">Teen step follow karein. Tabhi hamare paas aapka record hoga aur hum aapke liye bol payenge.</p>
     <ol class="steps three">
-      <li class="card"><span class="n">1</span><h3>Sahi prop firm chunein</h3><div class="b"><p>Neeche wahi firms hain jo Kavi ne khud use ki hain. Firm ka page kholkar plan, rules aur data padhein.</p></div></li>
+      <li class="card"><span class="n">1</span><h3>Sahi prop firm chunein</h3><div class="b"><p>Apni category chunein, phir firm ka page kholkar plan, rules aur data padhein.</p></div></li>
       <li class="card"><span class="n">2</span><h3>Challenge buy karein</h3><div class="b"><p>Pehle video dekhein, phir code laga kar apne hi naam aur email se challenge lein.</p></div></li>
       <li class="card"><span class="n">3</span><h3>Purchase hamare saath update karein</h3><div class="b"><p>Firm ke page par form bhar dein. Phir rules follow karte hue trade karein aur har trade ka record rakhein.</p></div></li>
     </ol>
@@ -253,20 +261,11 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
 
   <section id="firms" aria-label="Top prop firms">
     <h2>Top prop firms</h2>
-    <p class="sec-lead">Firm ke button par click karein. Plan, data, buy karne ka tareeka aur company ke contact, sab ek page par milega.</p>
-    <div class="flist">
-      <article class="card firm">
-        <div class="logo" aria-hidden="true">FP</div>
-        <div><h3>1. FundingPips</h3><p class="why">2022 se chal rahi Dubai based firm. Static max loss wale plans aur alag-alag payout options.</p><div class="model"><span>Recommended plan:</span> <b>2 Step Standard</b></div></div>
-        <div class="acts"><a class="btn gold" href="fundingpips/">FundingPips ki poori jaankari</a></div>
-      </article>
-      <article class="card firm">
-        <div class="logo" aria-hidden="true">5%</div>
-        <div><h3>2. The5ers</h3><p class="why">Prop firm industry ki purani firms mein se ek. Kavi isme High Stakes account trade karte hain.</p><div class="model"><span>Recommended plan:</span> <b>High Stakes Classic (8% + 5%)</b></div></div>
-        <div class="acts"><a class="btn gold" href="the5ers/">The5ers ki poori jaankari</a></div>
-      </article>
-    </div>
-    <p class="note">Disclosure: Is page ke kuch links aur codes affiliate hain. Inse kharidne par Explosive Trades ko commission mil sakta hai, aapki price par iska asar nahi padta. Rules, prices aur offers firms kabhi bhi badal sakti hain. Data 1 January 2027 ko check kiya gaya.</p>
+    <p class="sec-lead">Pehle chunein ki aap kya trade karte hain. Uske baad us category ki prop firms ki list khulegi.</p>
+    <div class="cats">
+      <a class="card" href="cfd/"><h3>CFD</h3><b>Forex, Gold, Indices</b><p>MT5 jaise platform par forex aur gold trade karne walon ke liye.</p><span class="btn gold">CFD firms dekhein</span></a>
+      <a class="card" href="futures/"><h3>Futures</h3><b>Gold futures, Nasdaq, S&amp;P 500</b><p>Exchange wale futures contracts trade karne walon ke liye.</p><span class="btn gold">Futures firms dekhein</span></a>
+      <a class="card" href="perpetual/"><h3>Perpetual</h3><b>Bitcoin, Gold, Stocks</b><p>Bina expiry wale contracts, jo crypto traders mein popular hain.</p><span class="btn gold">Perpetual firms dekhein</span></a></div>
   </section>
 
   <section id="help" aria-label="Hum traders ki madad kaise karenge">
@@ -290,7 +289,7 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
   <section class="card warn" aria-label="Zaroori jaankari">
     <h3>Buy karne se pehle ye samajh lein</h3>
     <p>Prop firm accounts aam taur par real capital par nahi, simulated (demo) account par chalte hain. Payout firm ke rules ke hisaab se milta hai. Isliye saare rules khud padhein, samajh aaye tabhi aage badhein, aur sirf utni fees lagayein jo chali jaye to dikkat na ho.</p>
-    <p style="margin-top:10px">India ke liye: ye firms RBI se approved nahi hain. RBI ki Alert List (19 November 2025) ki jo reports humne dekhi, unme FundingPips aur The5ers ka naam nahi tha, lekin list mein na hona approval nahi hota. Latest list rbi.org.in par dekhein aur tax ya FEMA ke sawaal apne CA se poochhein.</p>
+    <p style="margin-top:10px">India ke liye: Koi bhi prop firm RBI se approved nahi hai. RBI ki Alert List (19 November 2025) mein FTMO aur FundedNext ka naam hai. List mein naam na hona bhi approval nahi hota. Latest list rbi.org.in par dekhein aur tax ya FEMA ke sawaal apne CA se poochhein.</p>
   </section>
 
   <section class="card enq single" id="report" aria-label="Payout issue form">
@@ -303,7 +302,7 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
       <div><label for="rN">Aapka naam</label><input id="rN" name="name" type="text" autocomplete="name" maxlength="60" data-req="Kripya apna naam daliye."></div>
       <div><label for="rP">WhatsApp number</label><input id="rP" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" data-req="Kripya sahi WhatsApp number daliye."></div>
       <div class="hp" aria-hidden="true"><label for="rW">Website</label><input id="rW" name="web" type="text" tabindex="-1" autocomplete="off"></div>
-      <div><label for="rF">Prop firm</label><select id="rF" data-l="Firm"><option>FundingPips</option><option>The5ers</option><option>Koi aur firm</option></select></div>
+      <div><label for="rF">Prop firm</label><select id="rF" data-l="Firm"><option>FundingPips</option><option>The5ers</option><option>Tradeify FX</option><option>E8 Markets</option><option>FundedNext</option><option>FTMO</option><option>FundedElite</option><option>SharkFunded</option><option>Tradeify Futures</option><option>Goat Funded Trader</option><option>Blue Guardian</option><option>Koi aur firm</option></select></div>
       <div><label for="rT">Problem kya hai</label><select id="rT" data-l="Problem"><option>Payout reject hua</option><option>Payout late hai</option><option>Account band hua</option><option>KYC mein dikkat</option><option>Kuch aur</option></select></div>
       <div><label for="rA">Payout amount ($)</label><input id="rA" type="text" inputmode="numeric" maxlength="12" data-l="Amount $"></div>
       <div><label for="rV">Case video mein dikha sakte hain?</label><select id="rV" data-l="Video permission"><option>Haan, naam ke saath</option><option>Haan, naam chhupa kar</option><option>Nahi, sirf madad chahiye</option></select></div>

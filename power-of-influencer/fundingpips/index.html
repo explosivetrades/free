@@ -9,7 +9,7 @@ document.addEventListener('click',function(e){
   var a=e.target&&e.target.closest?e.target.closest('a'):null; if(!a||!a.href) return;
   var h=a.href, u=h.split('?')[0], t=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80), ev=null;
   if(/wa\.me|whatsapp\.com/i.test(h)) ev='whatsapp_click';
-  else if(/fundingpips|fundedelite|the5ers/i.test(h)) ev='prop_firm_click';
+  else if(/fundingpips|fundedelite|the5ers|tradeify|e8markets/i.test(h)) ev='prop_firm_click';
   else if(/explosivetrades\.com|clplily\.page\.link/i.test(h)) ev='program_click';
   else if(/youtube\.com|youtu\.be/i.test(h)) ev='youtube_click';
   else if(/t\.me\//i.test(h)) ev='telegram_click';
@@ -21,10 +21,10 @@ document.addEventListener('click',function(e){
 </script>
 <!-- ga:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FundingPips: plans, data aur buy karne ke steps · Explosive Trades</title>
-<meta name="description" content="FundingPips ka best plan, rules, payouts data, official contact aur challenge buy karne ke steps. Explosive Trades.">
-<meta property="og:title" content="FundingPips: plans, data aur buy karne ke steps · Explosive Trades">
-<meta property="og:description" content="FundingPips ka best plan, rules, payouts data, official contact aur challenge buy karne ke steps. Explosive Trades.">
+<title>FundingPips: plans, rules aur data · Explosive Trades</title>
+<meta name="description" content="FundingPips ka plans, rules, payouts data aur official contact. Explosive Trades.">
+<meta property="og:title" content="FundingPips: plans, rules aur data · Explosive Trades">
+<meta property="og:description" content="FundingPips ka plans, rules, payouts data aur official contact. Explosive Trades.">
 <meta name="theme-color" content="#050806">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -199,6 +199,14 @@ footer{ border-top:1px solid var(--line); padding-top:16px; display:grid; gap:8p
 @media (max-width:680px){ .learn{ grid-template-columns:1fr; } .learn .btn{ justify-self:start; } }
 .ticks.no{ color:var(--muted); font-size:14px; margin-top:8px; }
 .ticks.no li::before{ left:5px; top:9px; width:6px; height:6px; border:0; border-radius:50%; background:var(--orange); transform:none; }
+.grp{ font:400 26px/1.1 var(--display); letter-spacing:.03em; color:var(--gold); margin:32px 0 6px; }
+.grp.bad{ color:var(--orange); }
+.cats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.cats a{ display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; min-height:210px; }
+.cats a:hover,.cats a:focus-visible{ border-color:var(--gold); }
+.cats h3{ font:400 40px/1 var(--display); letter-spacing:.03em; color:var(--gold); margin:0; }
+.cats p{ margin:0; } .cats .btn{ margin-top:auto; align-self:flex-start; }
+@media (max-width:760px){ .cats{ grid-template-columns:1fr; } .cats a{ min-height:0; } .cats .btn{ margin-top:8px; } }
 tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
 .ids{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 @media (max-width:620px){ .ids{ grid-template-columns:1fr; } }
@@ -230,11 +238,11 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
 <main class="wrap">
 
   <section aria-label="Intro">
-    <a class="back" href="../">← Saari prop firms</a>
+    <a class="back" href="../cfd/">← CFD prop firms</a>
     <p class="kicker">Kavi ka main prop firm</p>
     <h1>FundingPips <span>ki poori jaankari</span></h1>
     <p class="lead">2022 se chal rahi Dubai based firm. Static max loss wale plans aur alag-alag payout options.</p>
-    <div class="cta-row"><a class="btn gold" href="#buy">Buy karne ke steps</a><a class="btn line" href="#plans">Kaunsa plan best hai</a></div>
+    <div class="cta-row"><a class="btn gold" href="#buy">Buy karne ke steps</a><a class="btn line" href="#plans">Plans dekhein</a></div>
   </section>
 
   <section class="card learn" aria-label="Pehle seekhein">
@@ -259,9 +267,11 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
     <h2>Kaunsa plan best hai</h2>
     <p class="sec-lead">Aasan tareeka: <b>max loss ÷ pehla target</b>. Number jitna bada, galti ki utni zyada jagah. Ye pass hone ka chance nahi, sirf plans ko compare karne ka tareeka hai.</p>
     <div class="tbl"><table><thead><tr><th>Plan</th><th>Profit target</th><th>Daily loss</th><th>Max loss</th><th>Ratio</th></tr></thead><tbody><tr class="best"><td><b>2 Step Standard</b> <span class="pill gold">Best</span></td><td class="num">8% + 5%</td><td class="num">3% ya 5%</td><td class="num">10% static</td><td class="num"><b>1.25</b></td></tr><tr><td><b>2 Step Flex</b></td><td class="num">10% + 8%</td><td class="num">4%</td><td class="num">12% static</td><td class="num"><b>1.20</b></td></tr><tr><td><b>2 Step Pro</b></td><td class="num">6% + 6%</td><td class="num">3%</td><td class="num">6% static</td><td class="num"><b>1.00</b></td></tr><tr><td><b>1 Step Flex</b></td><td class="num">12%</td><td class="num">2% ya 3%</td><td class="num">12% static</td><td class="num"><b>1.00</b></td></tr></tbody></table></div>
+    
     <div class="card pledge" style="margin-top:14px"><p class="kicker" style="margin-bottom:8px">Hamari recommendation</p><h3 style="margin:0 0 6px;font-size:21px">2 Step Standard</h3><p style="margin:0;color:var(--muted)">Is plan mein target ke muqable loss ki jagah sabse zyada hai (10% max loss, 8% pehla target). Isliye swing trading mein saans lene ki jagah milti hai. 5% daily loss option mein har phase mein kam se kam 3 trading days chahiye.</p></div>
     <div class="card warn" style="margin-top:14px"><h3>In rules par payout atakta hai</h3><ul class="ticks no"><li>Funded (Master) account mein overnight aur weekend trades apne aap band ho jaate hain. Hold karna hai to buy karte waqt <b>Swing add-on</b> lein.</li><li>Master account par high-impact news ke 5 minute pehle aur baad ki trade ka profit kat sakta hai.</li><li>Hedging, opposite account trading, HFT aur tick scalping allowed nahi hai.</li><li>VPN ya doosre ke device se login na karein. Ek hi device aur apna hi internet rakhein.</li></ul></div>
   </section>
+
 
   <section id="buy" aria-label="Kaise buy karein">
     <h2>Challenge kaise buy karein</h2>
@@ -291,12 +301,14 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
     </form>
   </section>
 
+
   <section id="contact" aria-label="Company contact">
     <h2>FundingPips ke official contact</h2>
     <p class="sec-lead">Sirf inhi links se baat karein. Telegram ya WhatsApp par aane wale "support agent" aksar fake hote hain.</p>
     <div class="ids"><a class="card" href="https://fundingpips.com" target="_blank" rel="noopener"><span>Website</span>fundingpips.com</a><a class="card" href="https://help.fundingpips.com/hc/en-us" target="_blank" rel="noopener"><span>Help center</span>help.fundingpips.com</a><a class="card" href="https://discord.com/invite/fundingpips" target="_blank" rel="noopener"><span>Discord</span>Official server</a><a class="card" href="mailto:support@fundingpips.com" target="_blank" rel="noopener"><span>Email</span>support@fundingpips.com</a></div>
     <div class="card contact" style="margin-top:14px"><div><h2 style="margin-bottom:4px">Apna review dein</h2><p>Aapka anubhav achha raha ho ya kharab, Trustpilot par sach likhein. Isse doosre traders ki madad hoti hai.</p></div><a class="btn line" href="https://www.trustpilot.com/review/fundingpips.com" target="_blank" rel="noopener">Trustpilot par review</a></div>
   </section>
+
 
   <section class="card pledge" id="offers" aria-label="Offers">
     <p class="kicker" style="margin-bottom:8px">Offers aur codes</p>
@@ -309,7 +321,7 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
   <section class="card warn" aria-label="Zaroori jaankari">
     <h3>Buy karne se pehle ye samajh lein</h3>
     <p>Prop firm accounts aam taur par real capital par nahi, simulated (demo) account par chalte hain. Payout firm ke rules ke hisaab se milta hai. Isliye saare rules khud padhein, samajh aaye tabhi aage badhein, aur sirf utni fees lagayein jo chali jaye to dikkat na ho.</p>
-    <p style="margin-top:10px">India ke liye: ye firms RBI se approved nahi hain. RBI ki Alert List (19 November 2025) ki jo reports humne dekhi, unme FundingPips aur The5ers ka naam nahi tha, lekin list mein na hona approval nahi hota. Latest list rbi.org.in par dekhein aur tax ya FEMA ke sawaal apne CA se poochhein.</p>
+    <p style="margin-top:10px">India ke liye: RBI ne is firm ko approve nahi kiya hai. RBI ki Alert List (19 November 2025) ki jo reports humne dekhi, unme iska naam nahi tha, lekin list mein na hona approval nahi hota. Latest list rbi.org.in par dekhein aur tax ya FEMA ke sawaal apne CA se poochhein.</p>
   </section>
 
   <section class="card enq single" id="report" aria-label="Payout issue form">
