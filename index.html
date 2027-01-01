@@ -200,6 +200,13 @@ footer .disc{ max-width:90ch; }
 @media (max-width:1380px){ .top-r .by{ display:none; } }
 @media (max-width:1060px){ .nav{ order:3; flex-basis:100%; margin:0 -6px; flex-wrap:wrap; overflow:visible; } .nav a{ padding:6px 10px; font-size:13px; } .nav a.nav-login{ margin-left:0; } .top-r .by{ display:none; } }
 /* ---- end header ---- */
+/*model*/
+.pick summary{ list-style:none; cursor:pointer; display:inline-flex; width:auto; gap:10px; } .pick summary::-webkit-details-marker{ display:none; }
+.pick summary::after{ content:"\25BE"; } .pick[open] summary::after{ content:"\25B4"; } .pick .sec-lead{ margin:16px 0 12px; }
+.cats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; } .cats a{ display:flex; flex-direction:column; gap:7px; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:16px; background:var(--panel); padding:20px; }
+.cats a:hover,.cats a:focus-visible{ border-color:var(--gold); } .cats h3{ margin:0; font:400 30px/1.05 var(--display); letter-spacing:.03em; color:var(--gold); } .cats p{ margin:0; color:var(--muted); font-size:14px; } .cats .go{ margin-top:auto; padding-top:6px; color:var(--gold); font-weight:600; font-size:14px; }
+@media (max-width:760px){ .cats{ grid-template-columns:1fr; } }
+/*/model*/
 </style>
 </head>
 <body>
@@ -219,6 +226,14 @@ footer .disc{ max-width:90ch; }
     <p class="lead">Jo tools chahiye unpar tick karein, naam aur WhatsApp number daliye aur free download karein. Har tool ek HTML file hai jo laptop ya phone ke browser mein bina internet ke chalti hai.</p>
   </section>
 
+<!--model-->
+  <section aria-label="Choose your trading model">
+    <details class="pick" id="model"><summary class="btn main-btn">Choose Your Trading Model</summary>
+      <p class="sec-lead">Aap kis tarah ki trading karna chahte hain? Chunein, poori jaankari agle page par khulegi.</p>
+      <div class="cats"><a href="trading-model/prop-firm/"><h3>Prop Firm Trading</h3><b>Company ka account</b><p>Chhoti fees, bada account. Profit ka hissa aapka.</p><span class="go">Poora samjhein &rarr;</span></a><a href="trading-model/indian-market/"><h3>Indian Market Trading</h3><b>MCX GoldM, GoldPetal</b><p>Apna paisa, Indian broker. Paisa seedha Indian bank mein.</p><span class="go">Poora samjhein &rarr;</span></a><a href="trading-model/crypto/"><h3>Crypto Trading</h3><b>Bitcoin, Gold token</b><p>24 ghante ka market. Zyada move, zyada risk.</p><span class="go">Poora samjhein &rarr;</span></a></div>
+    </details>
+  </section>
+<!--/model-->
   <section class="main" aria-label="Tools aur download">
     <div>
       <div class="sel-head">
@@ -487,5 +502,6 @@ footer .disc{ max-width:90ch; }
   });
 })();
 </script>
+<script data-m>(function(){var d=document.getElementById('model');function o(){if(location.hash==='#model'){d.open=true;d.scrollIntoView({block:'center'});}}o();addEventListener('hashchange',o);})();</script>
 </body>
 </html>

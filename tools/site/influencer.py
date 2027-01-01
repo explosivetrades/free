@@ -352,6 +352,7 @@ main = f'''
     <details class="pick" id="firms"><summary class="btn gold">Top prop firms dekhein</summary>
     <p class="sec-lead">Aap kya trade karte hain? Chunein, list agle page par khulegi.</p>
     {cats}</details>
+    <script>(function(){{var d=document.getElementById('firms');function o(){{if(location.hash==='#firms'){{d.open=true;d.scrollIntoView({{block:'center'}});}}}}o();addEventListener('hashchange',o);}})();</script>
   </section>
 
   <section class="card pledge" aria-label="Kavi ka vaada">
