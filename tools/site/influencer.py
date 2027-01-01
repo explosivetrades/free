@@ -256,6 +256,7 @@ def page(path, depth, title, desc, main, wa):
     foot = rest[rest.index('<div class="toast"'):]
     foot = foot.replace('href="#query">Query form', 'href="#report">Payout issue form')
     foot = re.sub(r'(<a class="s-wa" href=")[^"]*', lambda m: m.group(1) + f'https://wa.me/{WA}?text=' + quote(wa), foot)
+    foot = foot.replace('src="../assets/', f'src="{up}assets/')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8').write(head + '<main class="wrap">\n' + main + FORM_JS + '\n  ' + foot)
 
