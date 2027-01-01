@@ -350,7 +350,7 @@ def cards(st, m):
     return '<div class="flist">' + ''.join(f'''
       <article class="card firm">
         <div class="logo" aria-hidden="true">{f['logo']}</div>
-        <div><h3>{f"{i}. " if st == 'top' else ''}{e(f['name'])}</h3><p class="why">{e(f['short'])}</p>{sub(f)}</div>
+        <div><h3>{e(f['name'])}</h3><p class="why">{e(f['short'])}</p>{sub(f)}</div>
         <div class="acts"><a class="btn {'gold' if st == 'top' else 'line'}" href="../{f['slug']}/">{e(f['name'])} ki poori jaankari</a></div>
       </article>''' for i, f in enumerate(fs, 1)) + '</div>' if fs else ''
 cats = '<div class="cats">' + ''.join(f'''
