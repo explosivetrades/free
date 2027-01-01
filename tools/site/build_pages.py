@@ -4,7 +4,7 @@ ROOT = '/home/claude/kav'
 UTM = '?utm_source=other&amp;utm_medium=tutor-course-referral&amp;utm_campaign=course-overview-webapp'
 
 NAV = [('', 'Free Tools', 'tools'), ('courses/', 'Learning Programs', 'courses'), ('prop-firms/', 'Best Prop Firm', 'prop'), ('power-of-influencer/', 'Power of Influencer', 'power'),
-       ('global/', 'Global Channel', 'global')]
+       ('global/', 'Global Channel', 'global'), ('contact/', 'Contact Us', 'contact')]
 
 NAV_CSS = '''
 /* ---- shared site header ---- */
