@@ -213,6 +213,8 @@ CSS = '''
 .ticks.no li::before{ left:5px; top:9px; width:6px; height:6px; border:0; border-radius:50%; background:var(--orange); transform:none; }
 .grp{ font:400 26px/1.1 var(--display); letter-spacing:.03em; color:var(--gold); margin:32px 0 6px; }
 .grp.bad{ color:var(--orange); }
+.pick{ margin-top:22px; } .pick summary{ list-style:none; cursor:pointer; display:inline-flex; gap:10px; } .pick summary::-webkit-details-marker{ display:none; }
+.pick summary::after{ content:"▾"; } .pick[open] summary::after{ content:"▴"; } .pick .sec-lead{ margin:18px 0 12px; }
 .cats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
 .cats a{ display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; min-height:210px; }
 .cats a:hover,.cats a:focus-visible{ border-color:var(--gold); }
@@ -351,7 +353,9 @@ main = f'''
     <p class="kicker">Power of Influencer</p>
     <h1>Payout reject hone par <span>ab chup nahi rahenge</span></h1>
     <p class="lead">Aapne rules follow kiye, to payout aapka haq hai. Galat tareeke se payout reject hua, to us case ko proof ke saath sabke saamne laayenge.</p>
-    <div class="cta-row"><a class="btn gold" href="#firms">Top prop firms dekhein</a></div>
+    <details class="pick" id="firms"><summary class="btn gold">Top prop firms dekhein</summary>
+    <p class="sec-lead">Aap kya trade karte hain? Chunein, list agle page par khulegi.</p>
+    {cats}</details>
   </section>
 
   <section class="card pledge" aria-label="Kavi ka vaada">
@@ -367,12 +371,6 @@ main = f'''
       <li class="card"><span class="n">2</span><h3>Challenge buy karein</h3><div class="b"><p>Pehle video dekhein, phir code laga kar apne hi naam aur email se challenge lein.</p></div></li>
       <li class="card"><span class="n">3</span><h3>Purchase hamare saath update karein</h3><div class="b"><p>Firm ke page par form bhar dein. Phir rules follow karte hue trade karein aur har trade ka record rakhein.</p></div></li>
     </ol>
-  </section>
-
-  <section id="firms" aria-label="Top prop firms">
-    <h2>Top prop firms</h2>
-    <p class="sec-lead">Pehle chunein ki aap kya trade karte hain. Uske baad us category ki prop firms ki list khulegi.</p>
-    {cats}
   </section>
 
   <section id="help" aria-label="Hum traders ki madad kaise karenge">

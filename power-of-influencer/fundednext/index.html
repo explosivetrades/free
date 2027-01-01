@@ -201,6 +201,8 @@ footer{ border-top:1px solid var(--line); padding-top:16px; display:grid; gap:8p
 .ticks.no li::before{ left:5px; top:9px; width:6px; height:6px; border:0; border-radius:50%; background:var(--orange); transform:none; }
 .grp{ font:400 26px/1.1 var(--display); letter-spacing:.03em; color:var(--gold); margin:32px 0 6px; }
 .grp.bad{ color:var(--orange); }
+.pick{ margin-top:22px; } .pick summary{ list-style:none; cursor:pointer; display:inline-flex; gap:10px; } .pick summary::-webkit-details-marker{ display:none; }
+.pick summary::after{ content:"▾"; } .pick[open] summary::after{ content:"▴"; } .pick .sec-lead{ margin:18px 0 12px; }
 .cats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
 .cats a{ display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; min-height:210px; }
 .cats a:hover,.cats a:focus-visible{ border-color:var(--gold); }
