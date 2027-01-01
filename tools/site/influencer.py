@@ -8,7 +8,9 @@ WA = '917817940814'
 DATE = '1 January 2027'
 
 # ---- links jo Kavi denge. Khaali chhodne par button "jald" dikhega ----
-LINKS = dict(help_video='', free_course='')
+LINKS = dict(
+    basics_video='',   # CFD, Futures, Perpetual kya hai (ek hi video, teeno category pages par)
+    help_video='', free_course='')
 
 FIRMS = [
  dict(slug='fundingpips', name='FundingPips', logo='FP', status='top',
@@ -171,11 +173,11 @@ FIRMS = [
 
 # kaunsi firm kis category mein hai. 'jald' = firm wahan hai, lekin us market ke plans abhi page par nahi hain
 MARKETS = {
- 'cfd':     dict(name='CFD', slug='cfd', ex='Forex, Gold, Indices', what='MT5 jaise platform par forex aur gold trade karne walon ke liye.', lead='Forex aur gold trade karne wali prop firms. Firm par click karein, poori jaankari khul jayegi.',
+ 'cfd':     dict(name='CFD', mean='CFD mein aap gold ya forex khareedte nahi, sirf uske price ke upar ya neeche jaane par trade karte hain.', slug='cfd', ex='Forex, Gold, Indices', what='MT5 jaise platform par forex aur gold trade karne walon ke liye.', lead='Forex aur gold trade karne wali prop firms. Firm par click karein, poori jaankari khul jayegi.',
                  firms=['fundingpips','the5ers','tradeify-fx','e8-markets','fundednext','ftmo','fundedelite','sharkfunded','goat-funded-trader','blue-guardian'], jald=[]),
- 'futures': dict(name='Futures', slug='futures', ex='Gold futures, Nasdaq, S&P 500', what='Exchange wale futures contracts trade karne walon ke liye.', lead='Futures contracts trade karne wali prop firms. Nayi firms yahan jodte rahenge.',
+ 'futures': dict(name='Futures', mean='Futures ek contract hota hai, jisme price aaj tay hoti hai aur contract ki ek expiry date hoti hai.', slug='futures', ex='Gold futures, Nasdaq, S&P 500', what='Exchange wale futures contracts trade karne walon ke liye.', lead='Futures contracts trade karne wali prop firms. Nayi firms yahan jodte rahenge.',
                  firms=['tradeify-futures','fundednext','ftmo','goat-funded-trader','blue-guardian'], jald=['fundednext','ftmo','goat-funded-trader','blue-guardian']),
- 'perpetual': dict(name='Perpetual', slug='perpetual', ex='Bitcoin, Gold, Stocks', what='Bina expiry wale contracts, jo crypto traders mein popular hain.', lead='Perpetual contracts trade karne wali prop firms. Nayi firms yahan jodte rahenge.',
+ 'perpetual': dict(name='Perpetual', mean='Perpetual bhi futures jaisa contract hai, bas iski koi expiry date nahi hoti.', slug='perpetual', ex='Bitcoin, Gold, Stocks', what='Bina expiry wale contracts, jo crypto traders mein popular hain.', lead='Perpetual contracts trade karne wali prop firms. Nayi firms yahan jodte rahenge.',
                  firms=['e8-markets','fundednext','goat-funded-trader'], jald=['fundednext','goat-funded-trader']),
 }
 
@@ -409,6 +411,10 @@ for k, M in MARKETS.items():
     <p class="kicker">{e(M['ex'])}</p>
     <h1>{M['name']} <span>prop firms</span></h1>
     <p class="lead">{e(M['lead'])}</p>
+    <div class="card learn" style="margin-top:22px">
+      <div><h3>{M['name']} trading kya hai, nahi pata?</h3><p>{e(M['mean'])} Ye video dekhein, isme CFD, Futures aur Perpetual teeno aasan bhasha mein samajh aa jayenge.</p></div>
+      {yt(LINKS['basics_video'], 'Video dekhein')}
+    </div>
     <div class="cta-row">{others}</div>
   </section>{sec}
 {report_form()}
