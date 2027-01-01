@@ -223,7 +223,7 @@ footer .disc{ max-width:90ch; }
   <section aria-label="Intro">
     <p class="kicker">Free tools</p>
     <h1>Free Trading <span>Calculators</span></h1>
-    <p class="lead">Jo tools chahiye unpar tick karein, naam aur WhatsApp number daliye aur free download karein. Calculators browser mein bina internet ke chalte hain. Payout Record Sheet Excel ya Google Sheets mein khulti hai.</p>
+    <p class="lead">Jo tools chahiye unpar tick karein, naam aur WhatsApp number daliye aur free download karein. Har tool ek HTML file hai jo laptop ya phone ke browser mein bina internet ke chalti hai.</p>
   </section>
 
 <!--model-->
@@ -278,7 +278,7 @@ footer .disc{ max-width:90ch; }
     <p class="sec-lead">Download ke baad ek minute ka kaam hai.</p>
     <div class="steps">
       <div class="step"><div><b>Tools chuniye aur download karein</b><p>Tick karein, form bhariye aur button dabaiye. Har tool alag file mein save hoga.</p></div></div>
-      <div class="step"><div><b>File kholein</b><p>Calculator ki file browser mein khulti hai. Payout Record Sheet Excel ya Google Sheets app mein kholein.</p></div></div>
+      <div class="step"><div><b>Browser mein kholein</b><p>File par double-click karein. Phone par Files app se Chrome ya Safari mein kholein.</p></div></div>
       <div class="step"><div><b>Apna plan daliye</b><p>Aapki values usi browser mein save rehti hain, agli baar wahin milengi.</p></div></div>
     </div>
   </section>
@@ -401,15 +401,6 @@ footer .disc{ max-width:90ch; }
       size: '79 KB',
       desc: 'Max loss ke hisaab se har trade ka lot, aaj kitne trades le sakte hain, target ke liye kitne win chahiye, aur poora trade journal. Saara data aapke apne laptop mein save hota hai.',
       feats: ['Max loss % se auto lot', 'Daily loss limit se aaj ke trades', 'Target ke liye wins / max losses', 'Journal + screenshots + video link', 'Read-only share report']
-    },
-    {
-      id: 'payout',
-      file: 'payout-record-sheet.xlsx',
-      name: 'Prop Firm Payout Record Sheet',
-      size: '56 KB',
-      type: 'Excel',
-      desc: 'Har payout, invoice aur kharcha ek jagah likhein. Saal ka hisaab aur tax ka andaaza apne aap ban jaata hai, CA ko seedha bhej sakte hain.',
-      feats: ['Payout aur kharcha record', 'Invoice / FIRA baaki alert', 'Tax ka andaaza', 'Advance tax ki dates', 'Mahine ka hisaab']
     }
   ];
   var WA_NUMBER = '917817940814';
@@ -435,7 +426,7 @@ footer .disc{ max-width:90ch; }
     return '<label class="tool on" data-id="' + t.id + '">' +
       '<input type="checkbox" id="chk-' + t.id + '" checked>' +
       '<span class="box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--on-gold)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
-      '<span><span class="t-top"><span class="t-name">' + esc(t.name) + '</span><span class="t-size">' + esc(t.size) + ' · ' + esc(t.type || 'HTML') + '</span></span>' +
+      '<span><span class="t-top"><span class="t-name">' + esc(t.name) + '</span><span class="t-size">' + esc(t.size) + ' · HTML</span></span>' +
       '<p class="t-desc">' + esc(t.desc) + '</p>' +
       '<ul class="t-feats">' + t.feats.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></span>' +
       '</label>';
@@ -461,12 +452,6 @@ footer .disc{ max-width:90ch; }
     var all = chosen().length !== TOOLS.length;
     TOOLS.forEach(function(t){ selected[t.id] = all; }); sync();
   });
-  // ?tool=payout: sirf wahi tool chuna hua khule
-  var want = (location.search.match(/[?&]tool=(\w+)/) || [])[1];
-  if (want && selected.hasOwnProperty(want)){
-    TOOLS.forEach(function(t){ selected[t.id] = t.id === want; });
-    setTimeout(function(){ form.scrollIntoView({ block: 'center' }); }, 50);
-  }
   sync();
 
   // Returning visitor
