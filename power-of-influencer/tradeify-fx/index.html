@@ -361,15 +361,19 @@ tr.best td{ background:color-mix(in srgb, var(--gold) 9%, transparent); }
           x.setAttribute('aria-invalid', !ok); if (!ok && !bad) bad = x;
         });
         if (bad) { bad.focus(); return say(bad.getAttribute('data-req'), 'err'); }
-        var parts = [];
-        f.querySelectorAll('[data-l]').forEach(function(x){ if (x.value.trim()) parts.push(x.getAttribute('data-l') + ': ' + x.value.trim()); });
-        var kind = f.getAttribute('data-kind'), body = kind + ' | ' + parts.join(' | ');
-        try { fetch('https://script.google.com/macros/s/AKfycbxAMCT0OHo6qOcxxX289y_ruMwcv4OyidIx-lSvUdQR-U8Fi0a51C8v6xEcGKZwvtwA/exec', { method:'POST', mode:'no-cors', body:new URLSearchParams({ name:name, phone:d, tool:body, page:location.href }) }); } catch(x){}
-        if (window.gtag) gtag('event', 'generate_lead', { interest: kind });
-        var url = 'https://wa.me/917817940814?text=' + encodeURIComponent('Namaste Kavi Sir, main ' + name + ' (' + d + ').\n' + kind + '\n' + parts.join('\n'));
-        var w = window.open(url, '_blank');
-        if (w) { say('WhatsApp khul gaya. Wahan Send dabaiye, tabhi details hum tak pahunchengi.', 'ok'); }
-        else { say('Ek step baaki hai: ', 'ok'); var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'WhatsApp par bhejein'; a.style.fontWeight = '600'; st.appendChild(a); }
+        var kind = f.getAttribute('data-kind'), issue = kind === 'Payout issue', G = {"buy": {"id": "1FAIpQLSdlEW9Ydukt7cw3BTbYNA_ckr_HiD-DiaKXhmeoD7qN9IuzMA", "name": 291289439, "phone": 275777652, "Firm": 819837143, "Plan": 1918202463, "Size": 1586005638, "Date": 558430546, "Code used": 46572251, "ok": 796034925, "page": 2004658008}, "issue": {"id": "1FAIpQLSeVRSaVy4y1vNbhrEFe9wmKnTM4OnBB49Bk9C_qlrk9_f6qHQ", "name": 112897722, "phone": 1946940425, "Firm": 1500143982, "Problem": 416428247, "Amount $": 742782029, "Video permission": 1841864130, "Details": 1719191157, "ok": 324332357, "page": 1904118125}}[issue ? 'issue' : 'buy'], firm = issue ? '' : kind.split(' - ')[1];
+        var b = new URLSearchParams(), parts = [], put = function(k, x){ if (x && G[k]) b.append('entry.' + G[k], x); };
+        put('name', name); put('phone', d); put('Firm', firm); put('ok', 'Haan'); put('page', location.href.split(/[?#]/)[0]);
+        f.querySelectorAll('[data-l]').forEach(function(x){ var v = x.value.trim(); if (v) { put(x.getAttribute('data-l'), v); parts.push(x.getAttribute('data-l') + ': ' + v); } });
+        b.append('fvv', '1'); b.append('pageHistory', '0');
+        var s = f.querySelector('.send'), old = s.textContent; s.disabled = true; s.textContent = 'Bhej rahe hain...'; say('');
+        function wa(t){ var a = document.createElement('a'); a.href = 'https://wa.me/917817940814?text=' + encodeURIComponent('Namaste Kavi Sir, main ' + name + ' (' + d + ').\n' + kind + '\n' + parts.join('\n')); a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; a.style.fontWeight = '600'; st.appendChild(document.createTextNode(' ')); st.appendChild(a); }
+        fetch('https://docs.google.com/forms/d/e/' + G.id + '/formResponse', { method:'POST', mode:'no-cors', body:b }).then(function(){
+          if (window.gtag) gtag('event', 'generate_lead', { interest: kind });
+          f.reset(); s.disabled = false; s.textContent = old;
+          if (issue) { say('Dhanyavaad. Aapka case humein mil gaya hai. Screenshots aur firm ka email WhatsApp par bhejein.', 'ok'); wa("WhatsApp kholein"); }
+          else say('Dhanyavaad. Aapki details record ho gayi hain.', 'ok');
+        }).catch(function(){ s.disabled = false; s.textContent = old; say('Internet ki wajah se form nahi gaya. Dobara dabaiye, ya', 'err'); wa('WhatsApp par bhejein'); });
       });
     });
   })();

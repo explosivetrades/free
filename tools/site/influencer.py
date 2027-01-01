@@ -1,3 +1,4 @@
+import json
 # Builds power-of-influencer/ and one page per prop firm. Edit FIRMS / LINKS below, then: python3 tools/site/influencer.py
 import re, os, html
 from urllib.parse import quote
@@ -260,6 +261,11 @@ def page(path, depth, title, desc, main, wa):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8').write(head + '<main class="wrap">\n' + main + FORM_JS + '\n  ' + foot)
 
+# Google Forms (har form ki apni Sheet hai). Number = Google Form ke sawaal ki entry id
+GFORMS = {
+  'buy': {'id':'1FAIpQLSdlEW9Ydukt7cw3BTbYNA_ckr_HiD-DiaKXhmeoD7qN9IuzMA','name':291289439,'phone':275777652,'Firm':819837143,'Plan':1918202463,'Size':1586005638,'Date':558430546,'Code used':46572251,'ok':796034925,'page':2004658008},
+  'issue': {'id':'1FAIpQLSeVRSaVy4y1vNbhrEFe9wmKnTM4OnBB49Bk9C_qlrk9_f6qHQ','name':112897722,'phone':1946940425,'Firm':1500143982,'Problem':416428247,'Amount $':742782029,'Video permission':1841864130,'Details':1719191157,'ok':324332357,'page':1904118125},
+}
 FORM_JS = '''
   <script>
   (function(){
@@ -277,19 +283,23 @@ FORM_JS = '''
           x.setAttribute('aria-invalid', !ok); if (!ok && !bad) bad = x;
         });
         if (bad) { bad.focus(); return say(bad.getAttribute('data-req'), 'err'); }
-        var parts = [];
-        f.querySelectorAll('[data-l]').forEach(function(x){ if (x.value.trim()) parts.push(x.getAttribute('data-l') + ': ' + x.value.trim()); });
-        var kind = f.getAttribute('data-kind'), body = kind + ' | ' + parts.join(' | ');
-        try { fetch('__SHEET__', { method:'POST', mode:'no-cors', body:new URLSearchParams({ name:name, phone:d, tool:body, page:location.href }) }); } catch(x){}
-        if (window.gtag) gtag('event', 'generate_lead', { interest: kind });
-        var url = 'https://wa.me/__WA__?text=' + encodeURIComponent('Namaste Kavi Sir, main ' + name + ' (' + d + ').\\n' + kind + '\\n' + parts.join('\\n'));
-        var w = window.open(url, '_blank');
-        if (w) { say('WhatsApp khul gaya. Wahan Send dabaiye, tabhi details hum tak pahunchengi.', 'ok'); }
-        else { say('Ek step baaki hai: ', 'ok'); var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'WhatsApp par bhejein'; a.style.fontWeight = '600'; st.appendChild(a); }
+        var kind = f.getAttribute('data-kind'), issue = kind === 'Payout issue', G = __GF__[issue ? 'issue' : 'buy'], firm = issue ? '' : kind.split(' - ')[1];
+        var b = new URLSearchParams(), parts = [], put = function(k, x){ if (x && G[k]) b.append('entry.' + G[k], x); };
+        put('name', name); put('phone', d); put('Firm', firm); put('ok', 'Haan'); put('page', location.href.split(/[?#]/)[0]);
+        f.querySelectorAll('[data-l]').forEach(function(x){ var v = x.value.trim(); if (v) { put(x.getAttribute('data-l'), v); parts.push(x.getAttribute('data-l') + ': ' + v); } });
+        b.append('fvv', '1'); b.append('pageHistory', '0');
+        var s = f.querySelector('.send'), old = s.textContent; s.disabled = true; s.textContent = 'Bhej rahe hain...'; say('');
+        function wa(t){ var a = document.createElement('a'); a.href = 'https://wa.me/__WA__?text=' + encodeURIComponent('Namaste Kavi Sir, main ' + name + ' (' + d + ').\\n' + kind + '\\n' + parts.join('\\n')); a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; a.style.fontWeight = '600'; st.appendChild(document.createTextNode(' ')); st.appendChild(a); }
+        fetch('https://docs.google.com/forms/d/e/' + G.id + '/formResponse', { method:'POST', mode:'no-cors', body:b }).then(function(){
+          if (window.gtag) gtag('event', 'generate_lead', { interest: kind });
+          f.reset(); s.disabled = false; s.textContent = old;
+          if (issue) { say('Dhanyavaad. Aapka case humein mil gaya hai. Screenshots aur firm ka email WhatsApp par bhejein.', 'ok'); wa("WhatsApp kholein"); }
+          else say('Dhanyavaad. Aapki details record ho gayi hain.', 'ok');
+        }).catch(function(){ s.disabled = false; s.textContent = old; say('Internet ki wajah se form nahi gaya. Dobara dabaiye, ya', 'err'); wa('WhatsApp par bhejein'); });
       });
     });
   })();
-  </script>'''.replace('__SHEET__', SHEET).replace('__WA__', WA)
+  </script>'''.replace('__GF__', json.dumps(GFORMS)).replace('__WA__', WA)
 
 def base_fields(p): return f'''<div><label for="{p}N">Aapka naam</label><input id="{p}N" name="name" type="text" autocomplete="name" maxlength="60" data-req="Kripya apna naam daliye."></div>
       <div><label for="{p}P">WhatsApp number</label><input id="{p}P" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" data-req="Kripya sahi WhatsApp number daliye."></div>
