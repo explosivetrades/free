@@ -319,13 +319,11 @@ def disclosure(aff=True):
     a = 'Is page ke kuch links aur codes affiliate hain. Inse kharidne par Explosive Trades ko commission mil sakta hai, aapki price par iska asar nahi padta. ' if aff else 'Is firm ka link abhi affiliate link nahi hai. Aage chal kar affiliate link lag sakta hai, tab yahan likha hoga. '
     return f'<p class="note">Disclosure: {a}Rules, prices aur offers firms kabhi bhi badal sakti hain. Data {DATE} ko check kiya gaya.</p>'
 
-def real(t): return '''
+REAL = '''
   <section class="card warn" aria-label="Zaroori jaankari">
     <h3>Buy karne se pehle ye samajh lein</h3>
     <p>Prop firm accounts aam taur par real capital par nahi, simulated (demo) account par chalte hain. Payout firm ke rules ke hisaab se milta hai. Isliye saare rules khud padhein, samajh aaye tabhi aage badhein, aur sirf utni fees lagayein jo chali jaye to dikkat na ho.</p>
-    <p style="margin-top:10px">India ke liye: __RBI__ Latest list rbi.org.in par dekhein aur tax ya FEMA ke sawaal apne CA se poochhein.</p>
-  </section>'''.replace('__RBI__', t)
-RBI_MAIN = 'Koi bhi prop firm RBI se approved nahi hai. Buy karne se pehle RBI ki Alert List khud check karein.'
+  </section>'''
 
 LS, LE = '<!--buy-->', '<!--/buy-->'
 # ---------------- main page
@@ -387,7 +385,7 @@ main = f'''
     {yt(LINKS['free_course'], 'Free course playlist')}
   </section>
 {report_form()}
-{real(RBI_MAIN)}
+{REAL}
 '''
 page(f'{ROOT}/power-of-influencer/index.html', 1, 'Power of Influencer · Explosive Trades', 'Rules follow kiye to payout aapka haq hai. Kavi Sharma ke use kiye hue prop firms, sahi plan, aur payout issue par madad.', main,
      'Namaste Kavi Sir, mujhe prop firm ke baare mein poochhna hai.')
@@ -414,7 +412,7 @@ for k, M in MARKETS.items():
     <div class="cta-row">{others}</div>
   </section>{sec}
 {report_form()}
-{real(RBI_MAIN)}
+{REAL}
   <section aria-label="Disclosure">{disclosure()}</section>
 '''
     page(f"{ROOT}/power-of-influencer/{M['slug']}/index.html", 2, f"{M['name']} prop firms · Explosive Trades", f"{M['name']} prop firms ki list: {M['ex']}. Plans, rules, payouts data aur official contact.", main,
@@ -511,7 +509,7 @@ for f in FIRMS:
     <div class="cta-row">{buy}</div>
     {disclosure(f['affiliate'])}
   </section>{LE}
-{report_form(f['name'])}{real(RBI_MAIN)}
+{report_form(f['name'])}{REAL}
 '''
     main = re.sub(r'<!--buy-->(.*?)<!--/buy-->', (lambda m: m.group(1)) if can else '', main, flags=re.S)
     page(f"{ROOT}/power-of-influencer/{f['slug']}/index.html", 2, f"{f['name']}: plans, rules aur data · Explosive Trades", f"{f['name']} ka plans, rules, payouts data aur official contact. Explosive Trades.", main,
