@@ -409,7 +409,7 @@ for k, M in MARKETS.items():
     if nw: sec += f'''
   <section aria-label="Aur options"><h2>{'Aur options' if top else M['name'] + ' firms'}</h2><p class="sec-lead">Ye abhi hamari top list mein nahi hain. Poora page padhein aur chhote account se shuru karein.</p>{nw}</section>'''
     if al or ca: sec += f'''
-  <section aria-label="Pehle ye jaan lein"><h2 class="grp bad" style="font-size:34px">Pehle ye jaan lein</h2><p class="sec-lead">{f"{join(names('alert'))} RBI ki Alert List mein hain. " .replace(' hain. ', ' hain. ' if len(names('alert')) > 1 else ' hai. ') if al else ''}{f"{join(names('caution'))} par payout ki kai shikayatein hain. " if ca else ''}Isliye inke page sirf jaankari ke liye hain.</p>{al}{'<div style="height:14px"></div>' if al and ca else ''}{ca}</section>'''
+  <section aria-label="Baaki prop firms"><h2>Baaki prop firms</h2>{al}{'<div style="height:14px"></div>' if al and ca else ''}{ca}</section>'''
     others = ''.join(f'<a class="btn line" href="../{O["slug"]}/">{O["name"]} firms</a>' for j, O in MARKETS.items() if j != k)
     main = f'''
   <section aria-label="Intro">
