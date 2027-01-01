@@ -1,16 +1,16 @@
-"""Contact Us page. Form isi page par hai; jawab Kavi ke Google Form (aur uski Sheet) mein jaate hain.
-Google Form mein sawaal ya option badle to neeche ID aur option bhi badalna zaroori hai. Run: python3 tools/site/contact_page.py"""
+"""Contact Us page. Form isi page par hai; jawab Google Form "Explosive Trades - Website Contact Form" (softwareloginet Gmail) aur uski Sheet mein jaate hain.
+Us form mein sab text field hain, isliye yahan ke option kabhi bhi badal sakte hain. Form ka sawaal delete na karein. Run: python3 tools/site/contact_page.py"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import model_pages as M
 from influencer import page, ROOT, WA, e
-GF = 'https://docs.google.com/forms/d/e/1FAIpQLSdNbJxhAFZVem3EvkEMG1rUoAqCHmpca5oIOfDVZKxihHDe_A'
-SHORT = 'https://forms.gle/jXwcKG4SXFy9cVoS6'
+GF = 'https://docs.google.com/forms/d/e/1FAIpQLSc13Ilw8owjDiHXm0TlGrKLbTGgufvtOWbJ50wxB4FcRc1EcA'
+WANT = ['Personal support chahiye', 'Market ke baare mein trading guidance', 'Payout atka hai, help chahiye', 'Prop firm select karne mein help', 'Course ki jaankari chahiye', 'Free indicator / tool chahiye']
 COURSES = ['Indian Gold (MCX)', 'Forex / International Gold (XAUUSD)', 'Funded Account / Prop Firm', 'Crypto (PAXG)', 'Swing Trading Mastery']
 TOOLS = ['Swing trader calculator', 'Gold Zone Indicator', 'Prop Firm Calculator', 'Pivot Zone Calculator']
-START = ['Turant (is hafte)', 'Is mahine', '1–3 mahine me', 'Abhi sirf jaankari le raha hoon']
-CAP = ['₹10,000 se kam', '₹10,000 – ₹50,000', '₹50,000 – ₹2 lakh', '₹2 lakh se zyada', 'Abhi decide nahi kiya']
-RES = ['Abhi shuru nahi kiya', 'Loss me hoon', 'Breakeven (na profit na loss)', 'Thoda profit, consistency nahi', 'Consistent profit']
+START = ['Turant (is hafte)', 'Is mahine', '1 se 3 mahine mein', 'Abhi sirf jaankari le raha hoon']
+CAP = ['₹10,000 se kam', '₹10,000 se ₹50,000', '₹50,000 se ₹2 lakh', '₹2 lakh se zyada', 'Abhi decide nahi kiya']
+RES = ['Abhi shuru nahi kiya', 'Loss mein hoon', 'Breakeven (na profit na loss)', 'Thoda profit, consistency nahi', 'Consistent profit']
 CONSENT = 'Main Explosive Trades se WhatsApp par sampark ke liye sahmat hoon'
 CSS = '''
 .ct{ padding:26px; border:1.5px solid var(--gold); } .ct form{ display:grid; grid-template-columns:1fr 1fr; gap:16px; } .ct .full{ grid-column:1/-1; }
@@ -38,11 +38,12 @@ main = f'''
   <section class="card ct" id="next" aria-label="Contact form">
     <form id="cf" novalidate>
       <div class="f" data-f="name" data-req="Kripya apna naam likhein."><label for="cN">Aapka naam</label><input id="cN" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Jaise: Rahul Verma"></div>
-      <div class="f" data-f="phone" data-req="Kripya 10 digit ka WhatsApp number likhein."><label for="cP">WhatsApp number</label><input id="cP" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98765 43210"></div>
+      <div class="f" data-f="phone" data-req="Kripya sahi WhatsApp number likhein. India ke bahar ka ho to + aur country code ke saath."><label for="cP">WhatsApp number</label><input id="cP" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98765 43210"></div>
       <div class="f full" data-f="email" data-req="Kripya sahi email likhein."><label for="cE">Gmail / Email <small>(zaroori nahi)</small></label><input id="cE" name="email" type="email" autocomplete="email" maxlength="80" placeholder="aapkanaam@gmail.com"></div>
-      <fieldset class="f full" data-f="want" data-req="Kripya ek option chunein."><legend>Aap kya chahte hain?</legend>{chips('want', [('Course ki jaankari chahiye', 'Course ki jaankari'), ('Free indicator / tool chahiye', 'Free indicator / tool'), ('sawaal', 'Mera ek sawaal hai')])}</fieldset>
+      <fieldset class="f full" data-f="want" data-req="Kripya ek option chunein."><legend>Aap kya chahte hain? <small>(ek se zyada chun sakte hain)</small></legend>{chips('want', same(WANT))}</fieldset>
       <fieldset class="f full" id="fC" hidden><legend>Kaunsa course seekhna hai? <small>(ek se zyada chun sakte hain)</small></legend>{chips('course', same(COURSES))}</fieldset>
       <fieldset class="f full" id="fT" hidden><legend>Kaunsa indicator ya tool chahiye?</legend>{chips('tool', same(TOOLS))}</fieldset>
+      <p class="note full" id="fP" style="margin:0" hidden>Payout atka hai to sawaal mein firm ka naam, amount aur firm ne kya reason diya, ye zaroor likhein. Poora case bhejna ho to <a href="../power-of-influencer/#report">payout issue form</a> bhi bhar sakte hain.</p>
       <div class="f full" data-f="q" data-req="Kripya apna sawaal likhein."><label for="cQ">Aapka sawaal</label><textarea id="cQ" name="q" maxlength="1500" placeholder="Jaise: Main 1 saal se gold trade kar raha hoon aur loss mein hoon. Prop firm account lena chahta hoon, kahan se shuru karoon?"></textarea></div>
       {sel('cS', 'start', 'Kab se seekhna shuru karna hai?', START, 'Kripya ek option chunein.')}
       {sel('cC', 'cap', 'Trading ke liye kitna capital hai?', CAP, 'Kripya ek option chunein.')}
@@ -64,6 +65,7 @@ main = f'''
       var w = vals('want');
       document.getElementById('fC').hidden = w.indexOf('Course ki jaankari chahiye') < 0;
       document.getElementById('fT').hidden = w.indexOf('Free indicator / tool chahiye') < 0;
+      document.getElementById('fP').hidden = w.indexOf('Payout atka hai, help chahiye') < 0;
     }});
     function mark(k, bad){{
       var b = f.querySelector('[data-f=' + k + ']'), p = b.querySelector('.err'); b.classList.toggle('bad', bad);
@@ -74,19 +76,15 @@ main = f'''
     f.addEventListener('input', function(ev){{ var b = ev.target.closest('[data-f]'); if (b && b.classList.contains('bad')){{ b.classList.remove('bad'); var p = b.querySelector('.err'); if (p) p.textContent = ''; }} }});
     f.addEventListener('submit', function(ev){{
       ev.preventDefault(); if (busy || f.elements.web.value) return; X.textContent = '';
-      var v = function(n){{ return f.elements[n].value.trim(); }}, d = v('phone').replace(/\\D/g, ''), w = vals('want'), ask = w.indexOf('sawaal') >= 0;
-      if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1);
-      var bad = {{ name: v('name').length < 2, phone: d.length !== 10, email: !!v('email') && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v('email')), want: !w.length, q: ask && v('q').length < 5, start: !v('start'), cap: !v('cap'), res: !v('res'), ok: !f.elements.ok.checked }}, first = null;
+      var v = function(n){{ return f.elements[n].value.trim(); }}, d = v('phone').replace(/\\D/g, ''), w = vals('want'), ask = w.some(function(x){{ return x !== 'Course ki jaankari chahiye' && x !== 'Free indicator / tool chahiye'; }}), intl = /^([+]|00)/.test(v('phone'));
+      if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); if (v('phone').indexOf('00') === 0) d = d.replace(/^00/, '');
+      var bad = {{ name: v('name').length < 2, phone: !(d.length === 10 || (intl && d.length >= 8 && d.length <= 15)), email: !!v('email') && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v('email')), want: !w.length, q: ask && v('q').length < 5, start: !v('start'), cap: !v('cap'), res: !v('res'), ok: !f.elements.ok.checked }}, first = null;
       Object.keys(bad).forEach(function(k){{ var b = mark(k, bad[k]); if (bad[k] && !first) first = b; }});
       if (first){{ var i = first.querySelector('input,select,textarea'); i.focus({{ preventScroll: true }}); first.scrollIntoView({{ block: 'center', behavior: 'smooth' }}); return; }}
       var b = new URLSearchParams(), add = function(id, x){{ if (x) b.append('entry.' + id, x); }};
-      add(338193136, v('name')); add(82542552, d); add(1917578161, v('email'));
-      var real = w.filter(function(x){{ return x !== 'sawaal'; }});
-      // Google Form mein "sirf sawaal" ka option nahi hai, isliye wo sawaal ke aage likha jaata hai
-      (real.length ? real : ['Course ki jaankari chahiye']).forEach(function(x){{ add(1410965946, x); }});
-      if (w.indexOf('Course ki jaankari chahiye') >= 0) vals('course').forEach(function(x){{ add(1244407975, x); }});
-      if (w.indexOf('Free indicator / tool chahiye') >= 0) vals('tool').forEach(function(x){{ add(1257767938, x); }});
-      add(376182460, (ask && !real.length ? '[Sirf sawaal] ' : '') + v('q')); add(1552880251, v('start')); add(1281302336, v('cap')); add(1643742647, v('res')); add(966617609, {CONSENT!r});
+      var course = w.indexOf('Course ki jaankari chahiye') >= 0 ? vals('course') : [], tool = w.indexOf('Free indicator / tool chahiye') >= 0 ? vals('tool') : [];
+      add(2034555207, v('name')); add(742470725, d); add(1232314722, v('email')); add(1087910093, w.join(' | ')); add(635434440, course.join(' | ')); add(2019602558, tool.join(' | '));
+      add(255954788, v('q')); add(1515721320, v('start')); add(1962622153, v('cap')); add(693223778, v('res')); add(555598118, 'Haan');
       b.append('fvv', '1'); b.append('pageHistory', '0');
       var s = f.querySelector('.send'); busy = true; s.disabled = true; s.textContent = 'Bhej rahe hain...';
       fetch('{GF}/formResponse', {{ method: 'POST', mode: 'no-cors', body: b }}).then(function(){{
@@ -96,7 +94,7 @@ main = f'''
         f.hidden = true; var D = document.getElementById('cD'); D.hidden = false; D.focus({{ preventScroll: true }}); D.scrollIntoView({{ block: 'center' }});
       }}).catch(function(){{
         busy = false; s.disabled = false; s.textContent = 'Kavi Sharma ko bhejein';
-        X.innerHTML = 'Internet ki wajah se form nahi gaya. Dobara dabaiye, ya <a href="{SHORT}" target="_blank" rel="noopener">yahan bharein</a>.';
+        X.innerHTML = 'Internet ki wajah se form nahi gaya. Dobara dabaiye, ya <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp par likhein</a>.';
       }});
     }});
   }})();
